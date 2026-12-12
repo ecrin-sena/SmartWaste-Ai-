@@ -47,7 +47,7 @@ camera_photo = st.camera_input("Veya kamerayla fotoğraf çek")
 if camera_photo:
     uploaded = camera_photo
 
-if uploaded:
+else uploaded:
     image = Image.open(uploaded).convert("RGB")
     st.image(image, caption="Yüklenen Fotoğraf", use_container_width=True)
 
