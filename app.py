@@ -33,23 +33,25 @@ tf = transforms.Compose([
 ])
 
 st.title("♻️ SmartWaste AI")
-st.write("Atığın fotoğrafını yükle, türünü ve doğru ayrıştırma önerisini hemen öğren.")
+st.write("Atığın fotoğrafını yükle veya kameranla çek, türünü ve doğru ayrıştırma önerisini hemen öğren.")
 
-uploaded = st.file_uploader("Fotoğraf yükle", type=["jpg", "jpeg", "png", "webp"])
+# Kullanıcıya seçim sun (Dosya Yükleme veya Kamera)
+girdi_turu = st.radio(
+    "Giriş yöntemi seçin:",
+    ["Fotoğraf Yükle", "Kamera Kullan"],
+    horizontal=True
+)
 
-# Kullanıcıya hem yükleme hem de canlı kamera seçeneği sun:
-uploaded = st.file_uploader("Fotoğraf yükle", type=["jpg", "jpeg", "png", "webp"])
+uploaded = None
 
-# Canlı kamera girdisi ekle:
-camera_photo = st.camera_input("Veya kamerayla fotoğraf çek")
+if girdi_turu == "Fotoğraf Yükle":
+    uploaded = st.file_uploader("Bir fotoğraf dosyası seçin", type=["jpg", "jpeg", "png", "webp"], key="file_upload_input")
+else:
+    uploaded = st.camera_input("Atığın fotoğrafını çekin", key="camera_capture_input")
 
-# Hangisi kullanıldıysa onu işle:
-if camera_photo:
-    uploaded = camera_photo
-
-else uploaded:
+if uploaded:
     image = Image.open(uploaded).convert("RGB")
-    st.image(image, caption="Yüklenen Fotoğraf", use_container_width=True)
+    st.image(image, caption="Analiz Edilen Görüntü", use_container_width=True)
 
     model, classes = load_model()
     with torch.no_grad():
