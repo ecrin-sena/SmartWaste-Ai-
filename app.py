@@ -37,6 +37,16 @@ st.write("Atığın fotoğrafını yükle, türünü ve doğru ayrıştırma ön
 
 uploaded = st.file_uploader("Fotoğraf yükle", type=["jpg", "jpeg", "png", "webp"])
 
+# Kullanıcıya hem yükleme hem de canlı kamera seçeneği sun:
+uploaded = st.file_uploader("Fotoğraf yükle", type=["jpg", "jpeg", "png", "webp"])
+
+# Canlı kamera girdisi ekle:
+camera_photo = st.camera_input("Veya kamerayla fotoğraf çek")
+
+# Hangisi kullanıldıysa onu işle:
+if camera_photo:
+    uploaded = camera_photo
+
 if uploaded:
     image = Image.open(uploaded).convert("RGB")
     st.image(image, caption="Yüklenen Fotoğraf", use_container_width=True)
